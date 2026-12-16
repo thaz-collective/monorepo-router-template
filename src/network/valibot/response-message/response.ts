@@ -1,0 +1,12 @@
+import * as v from 'valibot';
+
+import { responseArray } from '#src/network/valibot/schema/array';
+
+import { message } from './message';
+
+/**
+ * Valibot schema for the standard API response envelope, containing an optional list of response messages.
+ */
+export const response = v.object({
+  message_list: responseArray(message),
+});

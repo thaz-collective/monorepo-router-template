@@ -1,0 +1,51 @@
+{
+  "name": "@app-template/monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp run --recursive build",
+    "build:web": "vp run web#build",
+    "dev": "vp run --recursive --parallel dev",
+    "dev:web": "vp run --filter=@app-template/app dev",
+    "lint": "vp lint --type-aware --type-check",
+    "lint:fix": "vp lint --type-aware --type-check --fix",
+    "lint:unused": "vp lint --type-aware --type-check --report-unused-disable-directives",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "prepare": "vp config",
+    "taze": "vpx taze@latest -Ilwr --maturity-period 3",
+    "taze:major": "vpx taze@latest major -Ilwr --maturity-period 3",
+    "taze:minor": "vpx taze@latest minor -Ilwr --maturity-period 3",
+    "taze:patch": "vpx taze@latest patch -Ilwr --maturity-period 3",
+    "intent": "vpx @tanstack/intent@latest"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-plugin-query": "catalog:",
+    "@tanstack/eslint-plugin-router": "catalog:",
+    "@thaz/oxfmt-config": "catalog:",
+    "@thaz/oxlint-config": "catalog:",
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    },
+    "runtime": [
+      {
+        "name": "node",
+        "version": "24.23.0",
+        "onFail": "warn"
+      }
+    ]
+  },
+  "intent": {
+    "skills": [
+      "@tanstack/*"
+    ]
+  }
+}

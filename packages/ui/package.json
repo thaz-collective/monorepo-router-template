@@ -1,0 +1,37 @@
+{
+  "name": "@app-template/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    "./components/*": [
+      "./src/components/*.ts",
+      "./src/components/*.tsx"
+    ],
+    "./tokens/tailwind.stylex": "./src/tokens/tailwind/tokens.stylex.ts",
+    "./tokens/shadcn.stylex": "./src/tokens/shadcn/tokens.stylex.ts",
+    "./*": [
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "dependencies": {
+    "@stylexjs/stylex": "catalog:",
+    "lucide-react": "catalog:",
+    "react-aria-components": "catalog:"
+  },
+  "devDependencies": {
+    "@thaz/typescript-config": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/react-router": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

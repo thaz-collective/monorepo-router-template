@@ -1,0 +1,25 @@
+{
+  "extends": [
+    "@thaz/typescript-config/lib-dom-temporal.json",
+    "@thaz/typescript-config/paths.json",
+    "@thaz/typescript-config/react.json"
+  ],
+  "include": ["src"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "allowJs": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "strictNullChecks": true,
+    "resolvePackageJsonImports": true,
+    "allowImportingTsExtensions": true
+  }
+}

@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 
-import { Button } from '@app-template/ui/components/button';
+import { RouterLinkButton } from '@app-template/ui/components/router-link-button';
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -9,12 +9,11 @@ export const Route = createFileRoute('/')({
 function HomePage() {
   // return <>{'Test'}</>;
   return (
-    <Button
-      render={() => <Link to="/" />}
+    <RouterLinkButton
+      to="/"
       variant="secondary"
-      nativeButton={false}
     >
       {'Home'}
-    </Button>
+    </RouterLinkButton>
   );
 }

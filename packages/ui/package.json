@@ -7,9 +7,10 @@
     "#/*": "./src/*"
   },
   "exports": {
+    "./components/button-variants": "./src/components/button-variants.ts",
     "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts",
-    "./styles/*": "./styles/*.css"
+    "./styles/*": "./styles/*",
+    "./*": "./src/*.ts"
   },
   "scripts": {
     "shadcn": "vpx shadcn@latest"
@@ -24,6 +25,7 @@
     "tw-animate-css": "catalog:"
   },
   "devDependencies": {
+    "@tanstack/react-router": "catalog:",
     "@thaz/typescript-config": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -31,6 +33,7 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
+    "@tanstack/react-router": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   }

@@ -1,6 +1,7 @@
-import { Link } from '@tanstack/react-router';
-
 import { Button } from '@app-template/ui/components/button';
+import { buttonVariants } from '@app-template/ui/components/button-variants';
+import { LinkButton } from '@app-template/ui/components/link-button';
+import { RouterLinkButton } from '@app-template/ui/components/router-link-button';
 
 export function DefaultNotFound() {
   return (
@@ -15,13 +16,13 @@ export function DefaultNotFound() {
         >
           {'Go back'}
         </Button>
-        <Button
-          render={() => <Link to="/" />}
+        <LinkButton>{'Test'}</LinkButton>
+        <RouterLinkButton
+          to="/"
           variant="secondary"
-          nativeButton={false}
         >
           {'Home'}
-        </Button>
+        </RouterLinkButton>
       </p>
     </div>
   );

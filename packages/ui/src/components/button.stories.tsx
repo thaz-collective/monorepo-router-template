@@ -23,11 +23,11 @@ const meta = {
       options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg'],
     },
     isDisabled: {
-      control: 'boolean'
+      control: 'boolean',
     },
   },
   args: {
-    onPress: fn<() => void>()
+    onPress: fn<() => void>(),
   },
 } satisfies Meta<typeof Button>;
 

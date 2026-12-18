@@ -7,10 +7,14 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./components/button-variants": "./src/components/button-variants.ts",
-    "./components/*": "./src/components/*.tsx",
     "./styles/*": "./styles/*",
-    "./*": "./src/*.ts"
+    "./*": {
+      "types": [
+        "./src/*.ts",
+        "./src/*.tsx"
+      ],
+      "default": "./src/*"
+    }
   },
   "scripts": {
     "shadcn": "vpx shadcn@latest"

@@ -1,5 +1,4 @@
 import { Button } from '@app-template/ui/components/button';
-import { buttonVariants } from '@app-template/ui/components/button-variants';
 import { LinkButton } from '@app-template/ui/components/link-button';
 import { RouterLinkButton } from '@app-template/ui/components/router-link-button';
 

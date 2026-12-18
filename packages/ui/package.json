@@ -14,10 +14,16 @@
         "./src/*.tsx"
       ],
       "default": "./src/*"
-    }
+    },
+    "./*.stories": null,
+    "./*.stories.ts": null,
+    "./*.stories.tsx": null,
+    "./*.mdx": null
   },
   "scripts": {
-    "shadcn": "vpx shadcn@latest"
+    "shadcn": "vpx shadcn@latest",
+    "storybook:dev": "storybook dev -p 6006",
+    "storybook:build": "storybook build"
   },
   "dependencies": {
     "@internationalized/date": "catalog:",
@@ -29,12 +35,22 @@
     "tw-animate-css": "catalog:"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/addon-themes": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@thaz/typescript-config": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "peerDependencies": {
     "@tanstack/react-router": "catalog:",

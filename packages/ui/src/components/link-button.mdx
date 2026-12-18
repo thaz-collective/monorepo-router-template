@@ -1,0 +1,114 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as LinkButtonStories from './link-button.stories';
+
+<Meta of={LinkButtonStories} />
+
+# LinkButton
+
+A link styled as a button, built on `react-aria-components`' `Link` and rendered as an `<a>`. It
+takes the same `variant` and `size` as `Button`, since both use `buttonVariants`.
+
+Use it for external URLs or plain anchors. For routes inside the app, use `RouterLinkButton`, which
+gets type-checked `to` and router features such as preloading.
+
+## Import
+
+```tsx
+import { LinkButton } from '@app-template/ui/components/link-button';
+```
+
+## Usage
+
+```tsx
+import { LinkButton } from '@app-template/ui/components/link-button';
+
+function Example() {
+  return (
+    <LinkButton
+      href="https://example.com"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {'Visit site'}
+    </LinkButton>
+  );
+}
+```
+
+<Canvas of={LinkButtonStories.Default} />
+
+## Variants
+
+<Canvas of={LinkButtonStories.Outline} />
+<Canvas of={LinkButtonStories.Secondary} />
+<Canvas of={LinkButtonStories.Ghost} />
+<Canvas of={LinkButtonStories.Destructive} />
+<Canvas of={LinkButtonStories.Link} />
+
+## With an icon
+
+As with `Button`, mark an icon with `data-icon="inline-start"` or `data-icon="inline-end"` to
+tighten the padding on that side.
+
+<Canvas of={LinkButtonStories.External} />
+
+## States
+
+`isDisabled` dims the link and blocks navigation. React Aria then renders it without an
+active `href`, so it can't be followed with the keyboard either.
+
+<Canvas of={LinkButtonStories.Disabled} />
+
+## API
+
+<table>
+  <thead>
+    <tr>
+      <th>{'Prop'}</th>
+      <th>{'Type'}</th>
+      <th>{'Default'}</th>
+      <th>{'Description'}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{'href'}</td>
+      <td>{'string'}</td>
+      <td>{'—'}</td>
+      <td>{'Where the link goes. Without it, React Aria renders a non-navigating link.'}</td>
+    </tr>
+    <tr>
+      <td>{'variant'}</td>
+      <td>{"'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link'"}</td>
+      <td>{"'default'"}</td>
+      <td>{'Color/style variant, shared with Button.'}</td>
+    </tr>
+    <tr>
+      <td>{'size'}</td>
+      <td>{"'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'"}</td>
+      <td>{"'default'"}</td>
+      <td>{'Height, padding, and font size, shared with Button.'}</td>
+    </tr>
+    <tr>
+      <td>{'className'}</td>
+      <td>{'string'}</td>
+      <td>{'—'}</td>
+      <td>{'Extra classes, merged last so they win over the variant classes.'}</td>
+    </tr>
+    <tr>
+      <td>{'children'}</td>
+      <td>{'ReactNode'}</td>
+      <td>{'—'}</td>
+      <td>{'Link label or icon content.'}</td>
+    </tr>
+    <tr>
+      <td>{'...rest'}</td>
+      <td>{"React Aria's LinkProps"}</td>
+      <td>{'—'}</td>
+      <td>{'Any other prop accepted by react-aria-components’ Link, e.g. target, rel, onPress, isDisabled.'}</td>
+    </tr>
+  </tbody>
+</table>
+
+<Controls of={LinkButtonStories.Default} />

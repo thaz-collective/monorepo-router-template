@@ -16,6 +16,7 @@ build/
 dist/
 dist-ssr/
 .output/
+storybook-static/
 .tanstack/
 *.tgz
 

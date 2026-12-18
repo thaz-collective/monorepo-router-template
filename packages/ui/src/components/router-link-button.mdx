@@ -1,0 +1,122 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+
+import * as RouterLinkButtonStories from './router-link-button.stories';
+
+<Meta of={RouterLinkButtonStories} />
+
+# RouterLinkButton
+
+`LinkButton` wired to TanStack Router with `createLink`, for navigating between routes in the app.
+It looks the same as `Button` and `LinkButton`, but takes a type-checked `to`, `params` and
+`search` instead of `href`, and gets router features such as preloading and active state.
+
+Use `LinkButton` for external URLs.
+
+## Import
+
+```tsx
+import { RouterLinkButton } from '@app-template/ui/components/router-link-button';
+```
+
+## Usage
+
+```tsx
+import { RouterLinkButton } from '@app-template/ui/components/router-link-button';
+
+function Example() {
+  return (
+    <RouterLinkButton
+      to="/"
+      variant="secondary"
+    >
+      {'Home'}
+    </RouterLinkButton>
+  );
+}
+```
+
+It must render inside a `RouterProvider`. In the app, `to` is checked against the registered route
+tree. These stories use a small in-memory router with `/`, `/about` and `/settings`, so clicking a
+link navigates in memory without leaving Storybook.
+
+<Canvas of={RouterLinkButtonStories.Default} />
+
+## Variants
+
+Every `Button` variant and size works here; a few are shown below.
+
+<Canvas of={RouterLinkButtonStories.Secondary} />
+<Canvas of={RouterLinkButtonStories.Outline} />
+
+## Active state
+
+When the current location matches `to`, the router sets `data-status="active"` and
+`aria-current="page"` on the link, and applies `activeProps`. The story router starts at `/`, so
+this link is active.
+
+<Canvas of={RouterLinkButtonStories.Active} />
+
+## States
+
+`disabled` (TanStack Router's prop) blocks navigation and dims the link.
+
+<Canvas of={RouterLinkButtonStories.Disabled} />
+
+## API
+
+<table>
+  <thead>
+    <tr>
+      <th>{'Prop'}</th>
+      <th>{'Type'}</th>
+      <th>{'Default'}</th>
+      <th>{'Description'}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{'to'}</td>
+      <td>{'Route path'}</td>
+      <td>{'—'}</td>
+      <td>{'Where to navigate, type-checked against the route tree.'}</td>
+    </tr>
+    <tr>
+      <td>{'params / search / hash'}</td>
+      <td>{'Route-specific'}</td>
+      <td>{'—'}</td>
+      <td>{'Path params, search params and hash for the target route.'}</td>
+    </tr>
+    <tr>
+      <td>{'preload'}</td>
+      <td>{"false | 'intent' | 'viewport' | 'render'"}</td>
+      <td>{'Router default'}</td>
+      <td>{'When to preload the target route.'}</td>
+    </tr>
+    <tr>
+      <td>{'activeProps / inactiveProps'}</td>
+      <td>{'Props object or function'}</td>
+      <td>{'—'}</td>
+      <td>{'Extra props, e.g. className, applied when the link is (in)active.'}</td>
+    </tr>
+    <tr>
+      <td>{'disabled'}</td>
+      <td>{'boolean'}</td>
+      <td>{'false'}</td>
+      <td>{'Blocks navigation.'}</td>
+    </tr>
+    <tr>
+      <td>{'variant / size / className'}</td>
+      <td>{'Same as LinkButton'}</td>
+      <td>{"'default'"}</td>
+      <td>{'Styles from buttonVariants, shared with Button and LinkButton.'}</td>
+    </tr>
+    <tr>
+      <td>{'children'}</td>
+      <td>{'ReactNode'}</td>
+      <td>{'—'}</td>
+      <td>{'Link label or icon content.'}</td>
+    </tr>
+  </tbody>
+</table>
+
+<Controls of={RouterLinkButtonStories.Default} />

@@ -4,10 +4,10 @@
     "@thaz/typescript-config/lib-dom-temporal.json",
     "@thaz/typescript-config/react.json"
   ],
-  "include": ["src"],
+  "include": ["src", ".storybook/*.ts"],
   "exclude": ["node_modules"],
   "compilerOptions": {
-    "types": [],
+    "types": ["vite/client"],
     "allowImportingTsExtensions": true
   }
 }

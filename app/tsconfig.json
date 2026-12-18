@@ -1,0 +1,19 @@
+{
+  "extends": [
+    "@thaz/typescript-config/bundler.json",
+    "@thaz/typescript-config/lib-dom-temporal.json",
+    "@thaz/typescript-config/paths.json",
+    "@thaz/typescript-config/react.json"
+  ],
+  "include": ["src", "test", "mock", "vite.config.ts"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": {
+      "#src/*": ["${configDir}/src/*"],
+      "#test/*": ["${configDir}/test/*"],
+      "#mock/*": ["${configDir}/mock/*"]
+    },
+    "allowImportingTsExtensions": true
+  }
+}
